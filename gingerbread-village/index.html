@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Frosty Cocoa Harbor · Guildmas Stop O</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <header class="hud">
+    <div class="hud-left">
+      <span class="badge">STOP O · HARBOR EDITION</span>
+      <h1>Frosty Cocoa Harbor</h1>
+      <p class="subtitle">Light the coastal docks, launch harbor Droids, and guide ships with the Harbor Beacon.</p>
+    </div>
+
+    <div class="hud-right">
+      <div class="meter-box">
+        <div class="meter-label">
+          <span>Beacon Brightness</span>
+          <span id="beacon-pct">0%</span>
+        </div>
+        <div class="meter-bar">
+          <div id="beacon-fill" class="meter-fill"></div>
+        </div>
+      </div>
+      <div class="controls">
+        <button id="btn-lanterns" class="btn btn-primary">Start Lantern Drift</button>
+        <button id="btn-sound" class="btn">Sound: On</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="stage">
+    <div id="toast" class="toast" role="status" aria-live="polite">Welcome to Frosty Cocoa Harbor! Click any dockside building.</div>
+
+    <div class="lighthouse" id="lighthouse" title="Harbor Lighthouse">
+      <div class="beam"></div>
+      <div class="lamp-room"></div>
+      <div class="lh-tower"></div>
+      <span class="tag">Lighthouse</span>
+    </div>
+
+    <section class="harbor" aria-label="Frosty Cocoa Harbor">
+      <article class="dock d-pier" data-name="Cocoa Pier" data-note="Steaming spiced cocoa for arriving sailors!">
+        <div class="roof"></div>
+        <div class="walls">
+          <div class="win">☕</div>
+          <div class="door"></div>
+        </div>
+        <span class="tag">Cocoa Pier</span>
+      </article>
+
+      <article class="dock d-boathouse" data-name="Snowglobe Boathouse" data-note="Polishing ice-sleds & festive tugboats!">
+        <div class="roof"></div>
+        <div class="walls">
+          <div class="win"></div>
+          <div class="win"></div>
+          <div class="door"></div>
+        </div>
+        <span class="tag">Boathouse</span>
+      </article>
+
+      <article class="dock d-tug" data-name="Droid Tug Dock" data-note="Harbor Droids clearing drift ice from the bay!">
+        <div class="roof"></div>
+        <div class="walls">
+          <div class="bay">HARBOR</div>
+        </div>
+        <span class="tag">Droid Tug Dock</span>
+      </article>
+
+      <article class="dock d-market" data-name="Gingerbread Fish Market" data-note="Sugar-frosted treats & peppermint buoys!">
+        <div class="awning"></div>
+        <div class="walls">
+          <div class="win">🍬</div>
+        </div>
+        <span class="tag">Treat Market</span>
+      </article>
+    </section>
+
+    <div class="sea">
+      <div class="waves"></div>
+      <div id="droids-layer" class="droids-layer" aria-hidden="true"></div>
+    </div>
+
+    <div id="lanterns-layer" class="lanterns-layer"></div>
+  </main>
+
+  <footer class="footer">
+    <span>12 Days of Guildmas · Stop O</span>
+    <span id="stats">Lit: 0/4 · Lanterns Caught: 0</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

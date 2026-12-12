@@ -1,0 +1,316 @@
+:root {
+  --bg: #06131c;
+  --deep: #0b2233;
+  --teal: #2ec4b6;
+  --amber: #ff9f1c;
+  --red: #e71d36;
+  --ginger: #b06a3b;
+  --ginger-dark: #7a421d;
+  --frost: #fdfffc;
+  --muted: #8fb1c4;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: radial-gradient(circle at 50% 15%, var(--deep) 0%, var(--bg) 72%);
+  color: var(--frost);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  user-select: none;
+}
+
+#snow-canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 15;
+}
+
+.hud {
+  position: relative;
+  z-index: 30;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  background: rgba(6, 19, 28, 0.82);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(253, 255, 252, 0.1);
+}
+
+.badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--teal);
+  background: rgba(46, 196, 182, 0.14);
+  border: 1px solid rgba(46, 196, 182, 0.35);
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  margin-bottom: 0.35rem;
+}
+
+.hud h1 { font-size: 1.45rem; }
+.subtitle { font-size: 0.85rem; color: var(--muted); margin-top: 0.2rem; }
+.hud-right { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
+
+.meter-box { min-width: 170px; }
+.meter-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-bottom: 0.3rem;
+}
+.meter-bar {
+  height: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid rgba(253, 255, 252, 0.14);
+}
+.meter-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--teal), var(--amber));
+  transition: width 0.35s ease;
+}
+
+.controls { display: flex; gap: 0.5rem; }
+.btn {
+  cursor: pointer;
+  border: 1px solid rgba(253, 255, 252, 0.2);
+  background: rgba(253, 255, 252, 0.06);
+  color: var(--frost);
+  padding: 0.5rem 0.85rem;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+.btn:hover { background: rgba(253, 255, 252, 0.14); }
+.btn-primary { background: var(--amber); border-color: var(--amber); color: #06131c; }
+.btn-primary:hover { background: #ffb042; }
+
+.stage {
+  position: relative;
+  flex: 1;
+  min-height: 500px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+}
+
+.toast {
+  position: absolute;
+  top: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 35;
+  background: rgba(6, 19, 28, 0.92);
+  border: 1px solid rgba(46, 196, 182, 0.45);
+  padding: 0.45rem 1rem;
+  border-radius: 14px;
+  font-size: 0.85rem;
+  text-align: center;
+  max-width: min(92vw, 520px);
+}
+
+.lighthouse {
+  position: absolute;
+  right: 12%;
+  bottom: 84px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 6;
+  cursor: pointer;
+}
+.lamp-room {
+  width: 24px;
+  height: 20px;
+  background: #233b4d;
+  border: 2px solid var(--frost);
+  border-radius: 6px 6px 0 0;
+  position: relative;
+}
+.lighthouse.lit .lamp-room {
+  background: var(--amber);
+  box-shadow: 0 0 28px 8px rgba(255, 159, 28, 0.8);
+}
+.beam {
+  position: absolute;
+  top: 4px;
+  right: 22px;
+  width: 0;
+  height: 0;
+  border-top: 22px solid transparent;
+  border-bottom: 22px solid transparent;
+  border-right: 180px solid rgba(255, 159, 28, 0);
+  pointer-events: none;
+  transition: border-right-color 0.35s;
+}
+.lighthouse.lit .beam {
+  border-right-color: rgba(255, 159, 28, 0.28);
+}
+.lh-tower {
+  width: 34px;
+  height: 112px;
+  background: repeating-linear-gradient(0deg, var(--frost) 0 16px, var(--red) 16px 32px);
+  border: 2px solid var(--frost);
+}
+
+.harbor {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: clamp(0.85rem, 3vw, 2rem);
+  padding: 0 1.5rem 10px;
+  flex-wrap: wrap;
+}
+
+.dock {
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.16s ease;
+}
+.dock:hover { transform: translateY(-4px); }
+
+.roof {
+  width: 114px;
+  height: 32px;
+  background: var(--ginger-dark);
+  clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+  border-bottom: 5px solid var(--frost);
+}
+.awning {
+  width: 96px;
+  height: 20px;
+  background: repeating-linear-gradient(90deg, var(--red) 0 12px, var(--frost) 12px 24px);
+  border-radius: 6px 6px 0 0;
+}
+.walls {
+  width: 100px;
+  height: 74px;
+  background: var(--ginger);
+  border: 2px solid var(--ginger-dark);
+  position: relative;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 8px;
+}
+
+.win {
+  width: 22px;
+  height: 22px;
+  background: #132533;
+  border: 2px solid var(--frost);
+  border-radius: 4px;
+  display: grid;
+  place-items: center;
+  font-size: 0.85rem;
+  transition: background 0.3s, box-shadow 0.3s;
+}
+.dock.lit .win {
+  background: var(--amber);
+  box-shadow: 0 0 16px rgba(255, 159, 28, 0.85);
+}
+
+.door {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 20px;
+  height: 28px;
+  background: var(--teal);
+  border: 2px solid var(--frost);
+  border-bottom: none;
+  border-radius: 10px 10px 0 0;
+}
+.bay {
+  font-size: 0.62rem;
+  font-weight: 800;
+  background: #06131c;
+  color: var(--teal);
+  padding: 5px 8px;
+  border: 1.5px solid var(--frost);
+}
+
+.tag {
+  margin-top: 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #06131c;
+  background: var(--frost);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.sea {
+  position: relative;
+  height: 78px;
+  background: linear-gradient(to bottom, #0f3a52, #071e2d);
+  border-top: 3px solid rgba(46, 196, 182, 0.55);
+  z-index: 12;
+  overflow: hidden;
+}
+
+.droids-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.tug-droid {
+  position: absolute;
+  top: 22px;
+  width: 28px;
+  height: 20px;
+  background: #0b2233;
+  border: 2px solid var(--teal);
+  border-radius: 4px 10px 8px 4px;
+  box-shadow: 0 0 12px rgba(46, 196, 182, 0.65);
+  animation: sail 11s linear infinite alternate;
+}
+@keyframes sail {
+  from { left: 8%; }
+  to { left: 86%; }
+}
+
+.lanterns-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 25;
+}
+.lantern {
+  position: absolute;
+  top: -40px;
+  font-size: 1.8rem;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.footer {
+  position: relative;
+  z-index: 30;
+  display: flex;
+  justify-content: space-between;
+  padding: 0.65rem 1.5rem;
+  font-size: 0.78rem;
+  color: var(--muted);
+  background: #040d14;
+  border-top: 1px solid rgba(253, 255, 252, 0.08);
+}

@@ -1,0 +1,31 @@
+name: Guildmas Stop D - Repo Health Elf
+
+on:
+  schedule:
+    - cron: "0 20 * * *"
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+jobs:
+  repo-health-elf:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run Repo Health Elf
+        run: |
+          python3 automation/repo_health_elf.py --repo . --out REPO_HEALTH_REPORT.md
+          cat REPO_HEALTH_REPORT.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload Health Report
+        uses: actions/upload-artifact@v4
+        with:
+          name: repo-health-report
+          path: REPO_HEALTH_REPORT.md
