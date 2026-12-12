@@ -158,8 +158,11 @@
     }));
   }
 
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
   function tick() {
     ctx.clearRect(0, 0, width, height);
+    if (reduceMotion) return;
     ctx.fillStyle = "rgba(253, 255, 252, 0.72)";
     for (const f of flakes) {
       f.y += f.s;
